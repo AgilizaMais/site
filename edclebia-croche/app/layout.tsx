@@ -6,6 +6,7 @@ import { SmoothScroll } from '@/lib/motion/SmoothScroll';
 import { Header } from '@/components/Header';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Preloader } from '@/components/Preloader';
+import { Analytics } from '@/components/Analytics';
 
 // Fonte de títulos estática (não variável): desenho limpo em qualquer navegador,
 // sem as emendas internas que fontes variáveis mostram em alguns renderizadores.
@@ -56,9 +57,9 @@ export const metadata: Metadata = {
     description,
     siteName: brand.name,
     url: `${brand.siteUrl}/`,
-    images: [{ url: `${brand.siteUrl}/og.jpg`, width: 1200, height: 630, alt: brand.name }],
+    images: [{ url: `${brand.siteUrl}/og-edclebia.jpg`, width: 1200, height: 630, alt: brand.name }],
   },
-  twitter: { card: 'summary_large_image', title, description, images: [`${brand.siteUrl}/og.jpg`] },
+  twitter: { card: 'summary_large_image', title, description, images: [`${brand.siteUrl}/og-edclebia.jpg`] },
   alternates: { canonical: `${brand.siteUrl}/` },
   robots: { index: true, follow: true },
 };
@@ -78,7 +79,7 @@ const jsonLd = {
   description,
   url: `${brand.siteUrl}/`,
   telephone: `+${brand.whatsapp.number}`,
-  image: `${brand.siteUrl}/og.jpg`,
+  image: `${brand.siteUrl}/og-edclebia.jpg`,
   logo: `${brand.siteUrl}/img/logo-edclebia-v2.webp`,
   sameAs: [brand.instagram.url],
   address: { '@type': 'PostalAddress', addressRegion: 'AL', addressCountry: 'BR' },
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="conteudo">{children}</main>
           <FloatingWhatsApp />
         </SmoothScroll>
+        <Analytics />
         <div className="grain" aria-hidden />
       </body>
     </html>

@@ -29,7 +29,7 @@ export function Hero() {
   const photoReady = useRef(false);
 
   const handoff = useCallback(() => {
-    // a foto 3D (com franjas vivas) assume quando a intro do DOM terminou
+    // a silhueta 3D é medida de novo quando a foto chega à escala final
     if (!introDone.current || !photoReady.current || !engineRef.current) return;
     engineRef.current.syncPhoto();
     engineRef.current.showPhoto();

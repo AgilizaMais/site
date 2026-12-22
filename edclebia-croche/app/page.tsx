@@ -1,4 +1,5 @@
 import { Hero } from '@/components/hero/Hero';
+import { Season } from '@/components/season/Season';
 import { Collection } from '@/components/collection/Collection';
 import { Quality } from '@/components/quality/Quality';
 import { Process } from '@/components/process/Process';
@@ -15,6 +16,7 @@ export default function Page() {
   return (
     <>
       <Hero />
+      <Season />
       <Collection />
       <Quality />
       <Process />

@@ -164,9 +164,9 @@ function heroDesktop(aspect: number): SceneDef {
 
 function heroMobile(aspect: number): SceneDef {
   const h = withHeart(
-    [[-0.12, 0.15, 0.2], [0.12, 0.13, 0.2], [0.28, 0.148, 0.2], [0.38, 0.158, 0.2]],
-    heartLoop(0.5, 0.122, 0.032, aspect, 0.05, 0.2, 0.6),
-    [[0.64, 0.16, 0.2], [0.82, 0.14, 0.2], [1.12, 0.12, 0.2]],
+    [[-0.12, 0.154, 0.2], [0.12, 0.136, 0.2], [0.28, 0.154, 0.2], [0.38, 0.163, 0.2]],
+    heartLoop(0.5, 0.131, 0.03, aspect, 0.05, 0.2, 0.6), // logo abaixo do logo, sem encostar
+    [[0.64, 0.165, 0.2], [0.82, 0.146, 0.2], [1.12, 0.126, 0.2]],
   );
   return {
     threads: [

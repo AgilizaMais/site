@@ -85,6 +85,16 @@ Cada fio é um tubo 3D desenhado inteiramente na GPU, num único *draw call* ins
 Títulos em **DM Serif Display** (fonte estática). Evite fontes variáveis em tamanhos grandes e
 `-webkit-text-stroke`: alguns navegadores mostram as emendas internas dos contornos.
 
+## Pedido, faixa sazonal e medição
+
+- **"Quero essa"** guarda a peça em `lib/store.ts` e leva ao "Monte seu pedido" já preenchido.
+- **Faixa sazonal** (`season` em `lib/content.ts`): some sozinha depois de `showUntil`.
+- **Medição** (`analytics` em `lib/content.ts`): vazia por padrão, nada é carregado. Com um código
+  do GA4 e/ou do Pixel da Meta, aparece o aviso de cookies e, após o "Aceitar", são registrados
+  `escolheu_peca` e `clique_whatsapp` (com a origem do clique e a peça).
+- **Prévia do link** (`public/og-edclebia.jpg`): gerada por `brand/gerar-og.js`. Ao mudar a imagem,
+  troque também o nome do arquivo — WhatsApp e navegadores guardam a antiga.
+
 ## Pendências com a cliente
 
 - [ ] **Fotos originais** das peças: as atuais foram recortadas de prints do Instagram (≈390 px)
@@ -92,3 +102,5 @@ Títulos em **DM Serif Display** (fonte estática). Evite fontes variáveis em t
 - [ ] Confirmar **nomes das peças** (são descritivos, criados para o site), cidade/estado
       (inferido pelo DDD 82 — Alagoas) e como funciona a **entrega**.
 - [ ] Autorização das clientes que aparecem em "Na vida real".
+- [ ] Preço "a partir de" das peças e 2 ou 3 depoimentos reais.
+- [ ] Código do Google Analytics (GA4) e/ou do Pixel da Meta.

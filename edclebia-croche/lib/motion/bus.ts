@@ -43,16 +43,14 @@ export const introBus = {
   isDone: () => introDone,
 };
 
-/** Acesso ao Lenis para rolagens programáticas (menu, CTAs). */
-type Scroller = (target: string | HTMLElement, opts?: { offset?: number }) => void;
+/** Acesso ao Lenis para rolagens programáticas. */
+type Scroller = (y: number) => void;
 let scroller: Scroller | null = null;
 export function setScroller(s: Scroller | null) {
   scroller = s;
 }
-export function scrollToTarget(target: string | HTMLElement, offset = 0) {
-  if (scroller) scroller(target, { offset });
-  else {
-    const el = typeof target === 'string' ? document.querySelector(target) : target;
-    el?.scrollIntoView({ behavior: 'smooth' });
-  }
+/** Pula direto para uma posição (sem animar), mantendo o Lenis em dia. */
+export function jumpTo(y: number) {
+  if (scroller) scroller(y);
+  else window.scrollTo(0, y);
 }

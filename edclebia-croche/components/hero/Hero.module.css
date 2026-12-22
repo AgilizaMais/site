@@ -372,7 +372,7 @@
   .content {
     height: auto;
     justify-content: flex-start;
-    padding-top: calc(var(--header-h) + 13vh);
+    padding-top: calc(var(--header-h) + max(9svh, 58px));
   }
 
   .eyebrow {
@@ -403,7 +403,7 @@
   }
 
   .ctas {
-    margin-top: 1.5rem;
+    margin-top: 1.2rem;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.7rem;
@@ -414,9 +414,9 @@
     font-size: 0.96rem;
   }
   .ctaWa {
-    display: none !important;
+    /* um fio passa por trás: fundo quase opaco para o texto ficar limpo */
+    background: rgba(255, 251, 249, 0.95) !important;
   }
-
   .proof {
     display: none;
   }

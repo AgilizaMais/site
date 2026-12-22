@@ -175,9 +175,26 @@ export const products: Product[] = [
   },
 ];
 
-export function productMessage(p: Product) {
-  return `Olá, Edclebia! Vi o *${p.name}* no site e quero encomendar. Pode me passar os detalhes? 💗`;
-}
+/**
+ * Faixa sazonal logo abaixo do hero. Depois de `showUntil` ela some sozinha.
+ * O Carnaval de 2027 é em 9/2; a faixa sai antes porque a peça leva tempo para ser feita.
+ */
+export const season = {
+  showUntil: '2027-01-31',
+  title: 'Verão &',
+  accent: 'Carnaval.',
+  text: 'O Carnaval é em 9 de fevereiro, e cada peça é feita à mão. Combine agora o prazo da sua com a Edclebia.',
+  cta: 'Encomendar a minha',
+} as const;
+
+/**
+ * Medição de visitas e cliques no WhatsApp. Vazio = nada é carregado.
+ * GA4: "G-XXXXXXXXXX" · Meta Pixel: só os números.
+ */
+export const analytics = {
+  ga4: process.env.NEXT_PUBLIC_GA4_ID ?? '',
+  metaPixel: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '',
+};
 
 export const collection = {
   eyebrow: 'Coleção autoral',
@@ -272,6 +289,9 @@ export const builder = {
     },
     { id: 'outra', label: 'Outra', hex: '#FFFFFF' },
   ],
+  chosen: 'Você escolheu',
+  change: 'Trocar peça',
+  asPhoto: 'Como na foto',
   send: 'Enviar pedido no WhatsApp',
   preview: 'Prévia da mensagem',
 } as const;

@@ -115,6 +115,49 @@
 .swatch:hover {
   transform: scale(1.1);
 }
+.swatchPhoto {
+  background-size: 260%;
+  background-position: 50% 45%;
+}
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.7rem;
+  padding: 0.7rem;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(232, 68, 124, 0.35) inset;
+}
+.chosen img {
+  width: 78px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.chosen div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.chosen span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.chosen strong {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.chosen button {
+  min-height: 40px;
+  font-size: 0.9rem;
+  color: var(--pink-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .swatchOther {
   background: #fff;
   box-shadow: 0 0 0 1.5px rgba(46, 18, 41, 0.35) inset;
@@ -157,7 +200,8 @@
   border-radius: 14px;
   border: 0;
   font: inherit;
-  font-size: 0.95rem;
+  /* 16px no mínimo: abaixo disso o iPhone dá zoom na página ao tocar no campo */
+  font-size: 1rem;
   color: var(--ink);
   background: #fff;
   box-shadow: 0 0 0 1px rgba(46, 18, 41, 0.12) inset;

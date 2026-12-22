@@ -1,10 +1,13 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { categories, collection, productMessage, products, waLink, type Category } from '@/lib/content';
+import { categories, collection, products, type Category } from '@/lib/content';
 import { gsap, registerGsap, ScrollTrigger } from '@/lib/motion/gsap';
 import { SectionTitle } from '@/components/SectionTitle';
-import { ArrowRight, WhatsAppIcon } from '@/components/Icons';
+import { ArrowRight } from '@/components/Icons';
+import { jumpTo } from '@/lib/motion/bus';
+import { chosenProduct } from '@/lib/store';
+import { trackEvent } from '@/lib/track';
 import s from './Collection.module.css';
 
 const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<string, string>;
@@ -14,6 +17,8 @@ export function Collection() {
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const pin = useRef<ScrollTrigger | null>(null);
+  const wasPinned = useRef(false);
   const [filter, setFilter] = useState<Category | 'todas'>('todas');
 
   const items = useMemo(
@@ -46,8 +51,11 @@ export function Collection() {
           },
         },
       });
-      // cards entram em leque conforme passam
-      return () => tween.kill();
+      pin.current = tween.scrollTrigger ?? null;
+      return () => {
+        pin.current = null;
+        tween.kill();
+      };
     });
     mm.add('(max-width: 1024px)', () => {
       const onScroll = () => {
@@ -75,6 +83,10 @@ export function Collection() {
       );
     }
     ScrollTrigger.refresh();
+    // com menos cards a vitrine encurta: sem voltar ao início dela, a página
+    // continuaria na mesma altura e jogaria a pessoa em outra seção
+    if (wasPinned.current && pin.current) jumpTo(pin.current.start + 1);
+    wasPinned.current = false;
   }, [filter]);
 
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -110,7 +122,10 @@ export function Collection() {
                 type="button"
                 className={`${s.chip} ${filter === c.id ? s.chipOn : ''}`}
                 aria-pressed={filter === c.id}
-                onClick={() => setFilter(c.id)}
+                onClick={() => {
+                  wasPinned.current = Boolean(pin.current?.isActive);
+                  setFilter(c.id);
+                }}
               >
                 {c.label}
               </button>
@@ -142,13 +157,14 @@ export function Collection() {
                   <h3 className={s.name}>{p.name}</h3>
                   <p className={s.note}>{p.note}</p>
                   <a
-                    href={waLink(productMessage(p))}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#encomenda"
+                    onClick={() => {
+                      chosenProduct.set(p);
+                      trackEvent('escolheu_peca', { peca: p.name });
+                    }}
                     className={s.cta}
-                    aria-label={`${collection.cardCta}: encomendar ${p.name} pelo WhatsApp`}
+                    aria-label={`${collection.cardCta}: montar pedido de ${p.name}`}
                   >
-                    <WhatsAppIcon size={17} />
                     {collection.cardCta}
                     <ArrowRight size={16} className={s.ctaArrow} />
                   </a>

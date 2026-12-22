@@ -203,14 +203,14 @@
   font-size: 0.88rem;
   font-weight: 500;
   color: #fff;
-  background: rgba(37, 211, 102, 0.14);
-  box-shadow: 0 0 0 1px rgba(37, 211, 102, 0.45) inset;
+  background: rgba(232, 68, 124, 0.2);
+  box-shadow: 0 0 0 1px rgba(245, 155, 184, 0.5) inset;
   transition:
     background-color 0.3s,
     transform 0.4s var(--e-out);
 }
 .cta:hover {
-  background: #1fb85a;
+  background: var(--pink-deep);
 }
 .ctaArrow {
   transition: transform 0.4s var(--e-out);

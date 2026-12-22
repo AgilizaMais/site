@@ -1,27 +1,37 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { brand, builder, waLink } from '@/lib/content';
 import { WhatsAppIcon } from '@/components/Icons';
 import s from './Builder.module.css';
 import { asset } from '@/lib/asset';
+import { chosenProduct, useChosenProduct } from '@/lib/store';
 
-type ColorId = (typeof builder.colors)[number]['id'];
+/** 'foto' só existe quando a cliente veio de uma peça da coleção */
+type ColorId = (typeof builder.colors)[number]['id'] | 'foto';
 
 export function Builder() {
   const [piece, setPiece] = useState<string>(builder.pieces[0]);
   const [occasion, setOccasion] = useState<string>(builder.occasions[0]);
   const [size, setSize] = useState<string>('M');
-  const [color, setColor] = useState<ColorId>('off-white');
+  const [pickedColor, setColor] = useState<ColorId>('off-white');
   const [notes, setNotes] = useState('');
   const [name, setName] = useState('');
 
-  const colorLabel = builder.colors.find((c) => c.id === color)?.label ?? '';
+  const product = useChosenProduct();
+
+  // chegou por "Quero essa": a cor começa como a da foto
+  useEffect(() => {
+    if (product) setColor('foto');
+  }, [product]);
+
+  const color: ColorId = pickedColor === 'foto' && !product ? 'off-white' : pickedColor;
+  const colorLabel = color === 'foto' ? builder.asPhoto : (builder.colors.find((c) => c.id === color)?.label ?? '');
   const message = useMemo(() => {
     const lines = [
       `Olá, ${brand.artisan}! 💗 Vim pelo site e quero encomendar uma peça:`,
       '',
-      `• Peça: ${piece}`,
+      `• Peça: ${product ? `${product.name} (da coleção do site)` : piece}`,
       `• Ocasião: ${occasion}`,
       `• Cor da linha: ${color === 'outra' ? 'outra (vamos combinar)' : colorLabel}`,
       `• Tamanho: ${size}`,
@@ -30,7 +40,7 @@ export function Builder() {
     lines.push('');
     lines.push(name.trim() ? `Meu nome é ${name.trim()}. Aguardo seu retorno!` : 'Aguardo seu retorno!');
     return lines.join('\n');
-  }, [piece, occasion, color, colorLabel, size, notes, name]);
+  }, [product, piece, occasion, color, colorLabel, size, notes, name]);
 
   return (
     <div className={`container ${s.wrap}`} id="encomenda">
@@ -42,7 +52,21 @@ export function Builder() {
           </h3>
           <p className={s.intro}>{builder.intro}</p>
 
-          <fieldset className={s.group}>
+          {product && (
+            <div className={s.chosen}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={product.image} alt="" width={760} height={1013} />
+              <div>
+                <span>{builder.chosen}</span>
+                <strong>{product.name}</strong>
+                <button type="button" onClick={() => chosenProduct.set(null)}>
+                  {builder.change}
+                </button>
+              </div>
+            </div>
+          )}
+
+          <fieldset className={s.group} hidden={Boolean(product)}>
             <legend>Qual peça?</legend>
             <div className={s.chips}>
               {builder.pieces.map((p) => (
@@ -70,6 +94,17 @@ export function Builder() {
                 Cor da linha <span className={s.legendValue}>· {colorLabel}</span>
               </legend>
               <div className={s.swatches}>
+                {product && (
+                  <button
+                    type="button"
+                    className={`${s.swatch} ${s.swatchPhoto} ${color === 'foto' ? s.swatchOn : ''}`}
+                    style={{ backgroundImage: `url(${product.image})` }}
+                    aria-pressed={color === 'foto'}
+                    aria-label={builder.asPhoto}
+                    title={builder.asPhoto}
+                    onClick={() => setColor('foto')}
+                  />
+                )}
                 {builder.colors.map((c) => (
                   <button
                     key={c.id}
@@ -104,7 +139,7 @@ export function Builder() {
                 type="text"
                 value={notes}
                 maxLength={160}
-                placeholder="Ex.: com franjas, decote em V, para dezembro…"
+                placeholder="Ex.: com franjas, decote em V…"
                 onChange={(e) => setNotes(e.target.value)}
               />
             </label>
@@ -132,7 +167,7 @@ export function Builder() {
                 <span className={s.time}>agora ✓✓</span>
               </p>
             </div>
-            <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className={`btn btn-wa ${s.send}`}>
+            <a href={waLink(message)} data-origem="pedido" target="_blank" rel="noopener noreferrer" className={`btn btn-wa ${s.send}`}>
               <WhatsAppIcon size={20} />
               {builder.send}
             </a>

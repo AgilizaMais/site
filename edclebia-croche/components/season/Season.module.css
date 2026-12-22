@@ -1,0 +1,34 @@
+.strip {
+  position: relative;
+  background: linear-gradient(90deg, #3a1433 0%, #2a0f25 55%, #3d1436 100%);
+}
+.inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 3vw, 2.2rem);
+}
+.inner::before,
+.inner::after {
+  content: '';
+  grid-column: 1 / -1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(245, 155, 184, 0.5), rgba(169, 147, 230, 0.3), transparent);
+}
+.title {
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+}
+.text {
+  max-width: 52ch;
+  color: rgba(255, 236, 244, 0.78);
+}
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+  .cta {
+    justify-self: start;
+    min-height: 52px;
+  }
+}

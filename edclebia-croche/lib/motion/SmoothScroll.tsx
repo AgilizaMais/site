@@ -38,8 +38,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       scrollBus.emit({ y: l.scroll, velocity: l.velocity * 60, direction: l.direction });
     });
 
-    setScroller((target, opts) => {
-      lenis.scrollTo(target, { offset: opts?.offset ?? 0, duration: 1.5 });
+    setScroller((y) => {
+      lenis.resize();
+      lenis.scrollTo(y, { immediate: true, force: true });
     });
 
     const onClick = (e: MouseEvent) => {
@@ -49,7 +50,9 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       const el = document.querySelector(href);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: 0, duration: 1.5 });
+      // posição real da página: a interna do Lenis pode estar atrasada após um scroll nativo
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      lenis.scrollTo(y, { duration: 1.5 });
       history.replaceState(null, '', href);
     };
     document.addEventListener('click', onClick);

@@ -257,6 +257,8 @@ export class YarnEngine {
   /** Mede de novo a caixa do <img> (chamar quando o layout/paralaxe do DOM mudar). */
   syncPhoto() {
     this.measurePhoto();
+    // sem animação não há próximo quadro: redesenha já, senão os fios ficam na frente dela
+    if (this.opts.reduced) this.renderOnce();
   }
 
   /** Fim da intro do DOM: remede a foto já na escala final. */
@@ -515,7 +517,7 @@ export class YarnEngine {
       this.renderer.initTexture(tex);
       this.renderer.compileAsync(this.scene, this.camera).finally(() => {
         if (this.disposed) return;
-        this.measurePhoto();
+        this.syncPhoto();
         this.opts.onPhotoReady?.();
       });
     });
